@@ -1,6 +1,6 @@
 from content import words, hints
 from ui import states
-import random 
+import random, sys
 
 i = random.randrange(len(words))
 word, hint = words[i], hints[i]
@@ -26,6 +26,12 @@ def print_attempts():
     attempts.sort()
     print("You have already tried: ", attempts)
 
+def print_endgame(is_win):
+    if is_win:
+        print(f"Congratulations, the word is {word}! You've guessed correctly!")
+    else:
+        print(f"The word was {word}! Better luck next time!")
+
 while attempts_allowed > 0 and "".join(board) != word:
     print_hint()
     print_board()
@@ -36,6 +42,10 @@ while attempts_allowed > 0 and "".join(board) != word:
 
     while True:
         guess = input("Enter your next guess: ") 
+        if guess.upper() == word:
+            print_endgame(is_win=True)
+            sys.exit()
+
         if len(guess) == 1 and guess.isalpha():
             break
         else:
@@ -59,7 +69,5 @@ while attempts_allowed > 0 and "".join(board) != word:
                 count += 1
         print(f"{count} characters matched!\n")
     
-if "".join(board) == word:
-    print(f"Congratulations, the word is {word}! You've guessed correctly!")
-else:
-    print(f"The word was {word}! Better luck next time!")
+is_win = "".join(board) == word
+print_endgame(is_win)
